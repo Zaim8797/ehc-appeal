@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appeal Management | EHC</title>
+    <style>
+        :root{--navy:#14263d;--blue:#2563eb;--bg:#f4f6fa;--text:#1f2937;--muted:#64748b;--line:#e5eaf1;--white:#fff;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}
+        .topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+        .brand{font-size:17px;font-weight:700;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:400;color:#cbd5e1}
+        .topbar .user{font-size:13px;color:#e2e8f0}.layout{display:flex;min-height:calc(100vh - 64px)}
+        .sidebar{width:235px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;flex-shrink:0}
+        .sidebar .section{font-size:10px;color:#94a3b8;font-weight:bold;letter-spacing:1px;padding:8px 12px}
+        .sidebar a{display:block;text-decoration:none;color:#475569;padding:11px 12px;border-radius:7px;margin:3px 0}
+        .sidebar a.active,.sidebar a:hover{background:#eaf1ff;color:#1d4ed8;font-weight:700}
+        .main{padding:30px;width:100%;max-width:1500px;margin:0 auto}
+        .heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
+        h1{font-size:25px;margin:0 0 5px;color:#172b45}h2{font-size:16px;margin:0 0 16px}
+        .sub{color:var(--muted);margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+        .btn{border:0;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:13px}
+        .primary{background:var(--blue);color:#fff}.secondary{background:#fff;border:1px solid #cbd5e1;color:#334155}.success{background:#15803d;color:#fff}
+        .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+        .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:19px;box-shadow:0 1px 2px #0f172a08}
+        .metric-label{color:var(--muted);font-size:12px}.metric{font-size:27px;font-weight:700;margin-top:7px;color:#172b45}.metric-note{font-size:11px;color:var(--muted);margin-top:3px}
+        .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+        .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+        .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+        input,select,textarea{font:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:10px 11px;background:#fff;color:#334155;min-width:0}
+        .filters input{min-width:220px}.filters select{min-width:150px}
+        table{width:100%;border-collapse:collapse;background:white}th{text-align:left;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.4px;background:#f8fafc}
+        th,td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:middle}td{font-size:13px}tr:last-child td{border-bottom:0}
+        .status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#e2e8f0;color:#475569}
+        .status.green{background:#dcfce7;color:#166534}.status.amber{background:#fef3c7;color:#92400e}.status.blue{background:#dbeafe;color:#1d4ed8}.status.red{background:#fee2e2;color:#991b1b}
+        .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        .field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px;color:#475569}.field input,.field select,.field textarea{width:100%}
+        .field.full{grid-column:1/-1}.field textarea{min-height:90px;resize:vertical}
+        .hint{font-size:11px;color:#64748b;margin-top:5px}.detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+        .info-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line)}.info-row:last-child{border:0}.info-row span:first-child{color:#64748b}
+        .notice{padding:12px 14px;border-radius:7px;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;font-size:12px;margin-bottom:16px}
+        .footer{color:#94a3b8;font-size:11px;text-align:center;padding:18px}
+        @media(max-width:900px){.sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}}
+        @media(max-width:650px){.layout{display:block}.sidebar{width:100%;display:flex;overflow:auto;padding:8px}.sidebar .section{display:none}.sidebar a{white-space:nowrap}.main{padding:18px}.topbar{padding:0 16px}.grid{grid-template-columns:1fr 1fr}.heading{display:block}.heading .actions{margin-top:14px}.form-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<header class="topbar"><div class="brand">EHC<small>eHighCourt</small></div><div class="user">R&D Prototype &nbsp; | &nbsp; Demo User</div></header>
+<div class="layout">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <main class="main">
+        <div class="heading"><div><h1>Appeal Management</h1><p class="sub">Search and view High Court appeals linked to EIC cases.</p></div></div>
+
+        <section class="panel"><div class="panel-head"><h2>Appeal Register</h2><a class="btn primary" href="ehc-register-appeal.html">+ Register Appeal</a></div>
+            <div class="filters"><input placeholder="Search HC appeal / EIC case number"><select><option>All statuses</option><option>Registered</option><option>Under Review</option><option>Disposed</option></select><select><option>All years</option><option>2026</option><option>2025</option></select><button class="btn secondary">Search</button></div>
+            <table><thead><tr><th>HC Appeal No.</th><th>EIC Case No.</th><th>Award No.</th><th>Appellant</th><th>Date Registered</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td>WA-12-345-2026</td><td>IC/123/2025</td><td>AWD/456/2025</td><td>ABC Sdn Bhd</td><td>08/12/2026</td><td><span class="status green">Registered</span></td><td><a href="#appeal-detail">View</a></td></tr>
+            <tr><td>JB-22-011-2026</td><td>IC/088/2025</td><td>AWD/201/2025</td><td>Ahmad bin Ali</td><td>02/12/2026</td><td><span class="status blue">Under Review</span></td><td><a href="#appeal-detail">View</a></td></tr>
+            </tbody></table></section>
+        <section class="panel" id="appeal-detail"><h2>Appeal Details — WA-12-345-2026</h2><div class="detail-grid"><div><div class="info-row"><span>HC Appeal No.</span><strong>WA-12-345-2026</strong></div><div class="info-row"><span>EIC Case No.</span><strong>IC/123/2025</strong></div><div class="info-row"><span>EIC Award No.</span><strong>AWD/456/2025</strong></div><div class="info-row"><span>Appellant</span><strong>ABC Sdn Bhd</strong></div></div><div><div class="info-row"><span>Date registered</span><strong>08 December 2026</strong></div><div class="info-row"><span>Appeal status</span><strong><span class="status green">Registered</span></strong></div><div class="info-row"><span>EIC sync status</span><strong><span class="status green">Acknowledged</span></strong></div></div></div><div class="actions"><button class="btn secondary">Update Status (UI only)</button><button class="btn primary">Notify EIC (UI only)</button></div></section>
+
+        <div class="footer">R&D prototype • Sample data only • Not connected to a backend</div>
+    </main></div>
+</body></html>
