@@ -24,15 +24,18 @@ public class AppealService {
     }
 
     public AwardCaseResponse verifyAward(String awardNumber) {
-        return eicApiClient.getAward(awardNumber);
+        return eicApiClient.getAwardByNumber(awardNumber);
     }
+
 
     public Appeal registerAppeal(Appeal appeal) {
 
         AwardCaseResponse award;
 
         try {
-            award = eicApiClient.getAward(appeal.getEicAwardNumber());
+            award = eicApiClient.getAwardByNumber(
+                    appeal.getEicAwardNumber()
+            );
         } catch (HttpClientErrorException.NotFound e) {
             throw new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
@@ -44,4 +47,5 @@ public class AppealService {
 
         return appealRepository.save(appeal);
     }
+
 }

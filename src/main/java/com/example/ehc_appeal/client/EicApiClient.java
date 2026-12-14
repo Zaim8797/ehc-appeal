@@ -1,35 +1,48 @@
+
 package com.example.ehc_appeal.client;
 
 import com.example.ehc_appeal.model.AwardCaseResponse;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import java.net.URI;
-
 @Component
 public class EicApiClient {
 
-    @Autowired
-    private RestTemplate restTemplate;
+    private final RestTemplate restTemplate;
+    private final EicAuthClient eicAuthClient;
 
-    private final String EIC_API =
-            "http://localhost:1000/api/award-number";
-//            "http://server/api/award-number"
+    public EicApiClient(
+            RestTemplate restTemplate,
+            EicAuthClient eicAuthClient) {
+        this.restTemplate = restTemplate;
+        this.eicAuthClient = eicAuthClient;
+    }
 
-    public AwardCaseResponse getAward(String awardNumber) {
+    public AwardCaseResponse getAwardByNumber(String awardNumber) {
 
-        URI uri = UriComponentsBuilder
-                .fromUriString(EIC_API)
+        String token = eicAuthClient.getAccessToken();
+
+        String url = UriComponentsBuilder
+                .fromUriString("http://localhost:1000/api/award-number")
                 .queryParam("awardNumber", awardNumber)
-                .build()
-                .encode()
-                .toUri();
+                .toUriString();
 
-        return restTemplate.getForObject(
-                uri,
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(token);
+        headers.setAccept(java.util.List.of(MediaType.APPLICATION_JSON));
+
+        HttpEntity<Void> request = new HttpEntity<>(headers);
+
+        return restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                request,
                 AwardCaseResponse.class
-        );
+        ).getBody();
     }
 }
