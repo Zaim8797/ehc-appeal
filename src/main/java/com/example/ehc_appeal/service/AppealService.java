@@ -5,7 +5,10 @@ import com.example.ehc_appeal.client.EicApiClient;
 import com.example.ehc_appeal.model.Appeal;
 import com.example.ehc_appeal.model.AwardCaseResponse;
 import com.example.ehc_appeal.repository.AppealRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AppealService {
@@ -25,6 +28,20 @@ public class AppealService {
     }
 
     public Appeal registerAppeal(Appeal appeal) {
+
+        AwardCaseResponse award;
+
+        try {
+            award = eicApiClient.getAward(appeal.getEicAwardNumber());
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "EIC Award not found"
+            );
+        }
+
+        appeal.setEicCaseNumber(award.getCaseNumber());
+
         return appealRepository.save(appeal);
     }
 }

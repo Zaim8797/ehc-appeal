@@ -16,7 +16,7 @@ public class EicApiClient {
 
     private final String EIC_API =
             "http://localhost:1000/api/award-number";
-
+//            "http://server/api/award-number"
 
     public AwardCaseResponse getAward(String awardNumber) {
 

@@ -15,7 +15,7 @@ public class Appeal {
     private String eicAwardNumber;
 
     @Column(name = "eic_case_number")
-    private Integer eicCaseNumber;
+    private String eicCaseNumber;
 
     @Column(name = "high_court_case_number")
     private String highCourtCaseNumber;
@@ -29,7 +29,7 @@ public class Appeal {
         return eicAwardNumber;
     }
 
-    public Integer getEicCaseNumber() {
+    public String getEicCaseNumber() {
         return eicCaseNumber;
     }
 
@@ -46,7 +46,7 @@ public class Appeal {
         this.eicAwardNumber = eicAwardNumber;
     }
 
-    public void setEicCaseNumber(Integer eicCaseNumber) {
+    public void setEicCaseNumber(String eicCaseNumber) {
         this.eicCaseNumber = eicCaseNumber;
     }
 
