@@ -22,8 +22,11 @@ public class EicAuthClient {
 
     public String getAccessToken() {
 
-        String url = "http://localhost:1000/api/auth/token";
+        System.out.println("[EHC] Requesting JWT from EIC...");
 
+        String url =
+                "http://localhost:1000/api/auth/token";
+        //        "http://server/api/auth/token";
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -45,6 +48,8 @@ public class EicAuthClient {
         if (response == null || response.getAccessToken() == null) {
             throw new IllegalStateException("EIC did not return an access token");
         }
+
+        System.out.println("[EHC] JWT received from EIC!");
 
         return response.getAccessToken();
     }
