@@ -50,21 +50,82 @@
         <div class="heading"><div><h1>Register Appeal</h1><p class="sub">Verify the EIC reference and create a High Court appeal record.</p></div></div>
 
         <div class="notice">Prototype workflow: verify the EIC case and award references first. After verification, register the appeal in EHC and notify EIC. Buttons are visual only until APIs are implemented.</div>
-        <section class="panel"><h2>Step 1 — Verify EIC Case / Award</h2>
-            <div class="form-grid"><div class="field"><label>EIC Case Number *</label><input placeholder="e.g. IC/123/2025"></div><div class="field"><label>EIC Award Number *</label><input placeholder="e.g. AWD/456/2025"></div><div class="field full"><button class="btn secondary">Verify with EIC (API to be connected)</button><p class="hint">Expected response: case exists, award exists, parties match, and appeal eligibility result.</p></div></div></section>
-        <section class="panel"><h2>Step 2 — Appeal Registration Details</h2>
-            <div class="form-grid">
-                <div class="field"><label>High Court Appeal Number *</label><input placeholder="e.g. WA-12-345-2026"></div>
-                <div class="field"><label>Appealing Party *</label><select><option value="">Select party</option><option>Claimant</option><option>Respondent</option></select></div>
-                <div class="field"><label>Appellant Name *</label><input placeholder="Enter appellant name"></div>
-                <div class="field"><label>Registration Date *</label><input type="date"></div>
-                <div class="field"><label>Appeal Status *</label><select><option>Registered</option><option>Under Review</option><option>Pending Documents</option></select></div>
-                <div class="field"><label>Registry / Court Location</label><input placeholder="e.g. Kuala Lumpur"></div>
-                <div class="field full"><label>Remarks</label><textarea placeholder="Optional notes"></textarea></div>
-                <div class="field full"><div class="actions"><button class="btn primary">Register Appeal (backend pending)</button><button class="btn secondary">Save Draft (backend pending)</button></div></div>
-            </div></section>
-        <section class="panel"><h2>Expected EIC Notification Summary</h2><div class="info-row"><span>System destination</span><strong>EIC REST API</strong></div><div class="info-row"><span>Reference mapping</span><strong>EIC case + award + HC appeal number</strong></div><div class="info-row"><span>Notification event</span><strong>Appeal registered</strong></div><div class="info-row"><span>Authentication</span><strong>Bearer JWT (access token)</strong></div></section>
 
+        <section class="panel">
+            <h2>Step 1 — Verify EIC Case / Award</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>EIC Award Number *</label>
+                    <input id="eicAwardNumber" placeholder="e.g. 745/2008">
+                </div>
+
+                <div class="field">
+                    <label>EIC Case Number</label>
+
+                    <div class="field full">
+                        <label>Verified EIC Award Details</label>
+
+                        <div class="info-row">
+                            <span>Award Number</span>
+                            <strong id="displayAwardNumber">-</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Case Number</span>
+                            <strong id="displayCaseNumber">-</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>First Party</span>
+                            <strong id="displayFirstParty">-</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Opposing Party</span>
+                            <strong id="displayOppParty">-</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="field full">
+                    <button type="button" id="verifyAwardBtn" class="btn primary">
+                        Verify with EIC
+                    </button>
+
+                    <p id="verifyMessage" class="hint"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel"><h2>Step 2 — Appeal Registration Details</h2>
+            <div class="form-grid"><div class="field">
+                <label>High Court Appeal Number *</label>
+                <input
+                        id="highCourtCaseNumber"
+                        placeholder="e.g. WA-12-345-2026">
+            </div>
+
+                <div class="field full">
+                    <div class="actions">
+                        <button
+                                type="button"
+                                id="registerAppealBtn"
+                                class="btn primary"
+                                disabled>
+                            Register Appeal
+                        </button>
+                    </div>
+
+                    <p id="registerMessage" class="hint"></p>
+                </div>
+            </div>
+        </section>
         <div class="footer">R&D prototype • Sample data only • Not connected to a backend</div>
     </main></div>
+
+<script
+    th:src = "@{/js/appeal.js}"
+></script>
 </body></html>
